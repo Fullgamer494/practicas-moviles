@@ -11,16 +11,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.examu2.presentation.navManager.NavManager
-import com.example.examu2.presentation.viewsModels.SwitchThemeViewModel
-import com.example.examu2.ui.theme.ExamU2Theme
+import com.example.examu2.presentation.navigation.NavManager
+import com.example.examu2.presentation.theme.ThemeViewModel
+import com.example.examu2.presentation.ui.theme.ExamU2Theme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val themeViewModel: SwitchThemeViewModel = viewModel()
+            val themeViewModel: ThemeViewModel = viewModel()
             val isDarkMode by themeViewModel.isDarkMode.collectAsState()
 
             ExamU2Theme(darkTheme = isDarkMode) {

@@ -1,14 +1,12 @@
-package com.example.examu2.presentation.navManager
+package com.example.examu2.presentation.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.example.examu2.presentation.views.DashboardView
-import com.example.examu2.presentation.views.FormView
-import com.example.examu2.presentation.views.SwitchThemeView
+import com.example.examu2.presentation.dashboard.DashboardView
+import com.example.examu2.presentation.form.FormView
+import com.example.examu2.presentation.theme.SwitchThemeView
 
 @Composable
 fun NavManager(){
@@ -18,15 +16,15 @@ fun NavManager(){
         navController,
         startDestination = "Dashboard"
     ){
-        composable("Dashboard"){
+        composable("dashboard"){
             DashboardView(navController)
         }
 
-        composable("SwitchTheme"){
+        composable("theme"){
             SwitchThemeView(navController)
         }
 
-        composable("Form"){
+        composable("form"){
             FormView(navController)
         }
     }
